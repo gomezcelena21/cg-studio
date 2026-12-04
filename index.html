@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CG Studio · Celena Gomez</title>
+<meta name="description" content="CG Studio: diseño, desarrollo e inteligencia artificial. Ideas y soluciones tecnológicas.">
+<meta name="theme-color" content="#0D0A08">
+<link rel="icon" href="assets/b7e3e4a7988bbbda51d1262559cf2514.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0A08}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3px}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes build{from{--a:0deg;transform:rotate(-150deg) scale(.7)}to{--a:360deg;transform:rotate(0deg) scale(1)}}
+@keyframes veil{0%,74%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.logo-build{-webkit-mask-image:conic-gradient(from 0deg,#000 var(--a),transparent calc(var(--a) + 1deg));mask-image:conic-gradient(from 0deg,#000 var(--a),transparent calc(var(--a) + 1deg));animation:build 2.6s cubic-bezier(.65,0,.3,1) .3s both}
+.veil{animation:veil 4.4s ease forwards}
+.c{flex:1 1 270px;min-width:0;min-height:290px;box-sizing:border-box;border:0;font:inherit;text-align:left;cursor:pointer;border-radius:28px;padding:28px;position:relative;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.c:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+@keyframes nxA{from{opacity:0;transform:translateX(140px) scale(.95) rotate(1.5deg);filter:blur(8px)}to{opacity:1;transform:none}}
+@keyframes nxB{from{opacity:0;transform:translateX(140px) scale(.95) rotate(1.5deg);filter:blur(8px)}to{opacity:1;transform:none}}
+@keyframes pvA{from{opacity:0;transform:translateX(-140px) scale(.95) rotate(-1.5deg);filter:blur(8px)}to{opacity:1;transform:none}}
+@keyframes pvB{from{opacity:0;transform:translateX(-140px) scale(.95) rotate(-1.5deg);filter:blur(8px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.scr{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}}
+.tag{font-size:11px;font-weight:600;letter-spacing:.22em}
+.ic{position:absolute;right:22px;bottom:22px;opacity:.5;animation:float 6s ease-in-out infinite}
+.c::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,235,200,.18) 50%,transparent 60%);transform:translateX(-130%);transition:transform .9s}
+.c:hover::after{transform:translateX(130%)}
+@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-40px)}to{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+@keyframes iris{from{clip-path:circle(0% at 12% 25%)}to{clip-path:circle(150% at 12% 25%)}}
+@keyframes zoomOut{from{transform:scale(1.25)}to{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideTop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+.pill{padding:8px 18px;border:1px solid rgba(230,194,143,.5);border-radius:999px;background:rgba(13,10,8,.35)}
+@media (max-width:640px){.pill{padding:5px 12px;font-size:14px}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
+.grid3>.c{min-height:0}
+.pimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:16px;margin:0 0 16px;background:#1b1410}
+.tag{font-size:16px!important}
+@media (max-width:640px){#inicio{padding:20px 16px 32px!important}.iris{padding:28px 22px 32px!important}.c{padding:22px}.grid3{grid-template-columns:1fr}.c .ic{width:52px;height:52px;top:20px;bottom:auto;right:20px}.cfw{font-size:clamp(46px,17vw,90px)!important}}
+.iris{animation:iris 1s cubic-bezier(.7,0,.2,1) backwards}
+.wp{animation:wipe .8s cubic-bezier(.2,.8,.2,1) .35s backwards}
+.wp2{animation:wipe .8s cubic-bezier(.2,.8,.2,1) .55s backwards}
+.spin{animation:spin 40s linear infinite}
+.pp{animation:pop .8s cubic-bezier(.2,.8,.2,1) backwards}
+.pp:nth-child(odd){--r:-3deg}.pp:nth-child(even){--r:3deg}
+.fw{overflow:hidden;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.45);line-height:0}
+.fw img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pp:hover .fw img{transform:scale(1.07)}
+.pp .fw{transition:transform .35s}.pp:hover .fw{transform:translateY(-6px) rotate(-.8deg)}
+@supports (animation-timeline:view()){.pp{animation:pop linear backwards;animation-timeline:view();animation-range:entry 0% entry 60%}.pp .fw img{animation:zoomOut linear both;animation-timeline:view();animation-range:entry 0% cover 55%}}
+@keyframes parUp{to{transform:translateY(-70px);opacity:.15}}
+@keyframes depth{from{translate:0 70px}to{translate:0 -70px}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.88) translateY(60px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.par{animation:parUp linear both;animation-timeline:scroll(root);animation-range:0 520px}.pp:nth-child(3n+2) .fw{animation:depth linear both;animation-timeline:view();animation-range:cover 0% cover 100%}.pp:nth-child(3n) .fw{animation:depth linear both reverse;animation-timeline:view();animation-range:cover 0% cover 100%}#contacto.scr{animation:zoomIn linear backwards;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@keyframes fly{from{opacity:.3;transform:translate(var(--x,0),var(--y,140px)) rotate(var(--r,0deg)) scale(.78)}to{opacity:1;transform:none}}
+.fly{animation:rise .8s ease backwards;min-height:240px}
+.fly:nth-child(1){--x:-180px;--y:120px;--r:-9deg}.fly:nth-child(2){--x:0px;--y:220px;--r:5deg}.fly:nth-child(3){--x:180px;--y:100px;--r:9deg}.fly:nth-child(4){--x:-160px;--y:180px;--r:7deg}.fly:nth-child(5){--x:0px;--y:260px;--r:-5deg}.fly:nth-child(6){--x:160px;--y:160px;--r:-8deg}
+@supports (animation-timeline:view()){.fly{animation:fly linear backwards;animation-timeline:view();animation-range:entry 0% entry 50%}.hero{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 520px}}
+@keyframes cf{0%{transform:translateX(75%) rotateY(-42deg) scale(.7);opacity:0;z-index:1}12%{transform:translateX(58%) rotateY(-38deg) scale(.78);opacity:.55;z-index:2}25%{transform:translateX(0) rotateY(0) scale(1);opacity:1;z-index:4}37%{transform:translateX(-58%) rotateY(38deg) scale(.78);opacity:.55;z-index:2}50%,100%{transform:translateX(-75%) rotateY(42deg) scale(.7);opacity:0;z-index:1}}
+@keyframes wd{0%,10%{opacity:0;transform:translateY(40px) scale(.92)}20%,32%{opacity:1;transform:none}42%,100%{opacity:0;transform:translateY(-40px) scale(1.06)}}
+.cfs{position:absolute;left:50%;top:50%;width:min(62%,640px);margin-left:calc(min(62%,640px) / -2);margin-top:-160px;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:cf 16s linear infinite;opacity:0}
+.cfs:nth-of-type(2){animation-delay:-12s}.cfs:nth-of-type(3){animation-delay:-8s}.cfs:nth-of-type(4){animation-delay:-4s}
+.cfw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(70px,16vw,210px);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(230,194,143,.75);animation:wd 16s ease infinite;opacity:0;pointer-events:none;z-index:3}
+.cfw:nth-of-type(2){animation-delay:-12s}.cfw:nth-of-type(3){animation-delay:-8s}.cfw:nth-of-type(4){animation-delay:-4s}
+@media (prefers-reduced-motion:reduce){.cfs,.cfw{animation:none!important}.cfs:nth-of-type(2){opacity:1;transform:none}}
+@media (min-width:900px){.side{position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;scrollbar-width:none}.side::-webkit-scrollbar{display:none}}
+@keyframes heroOut{to{transform:translateY(-50px) scale(.95);opacity:0}}
+.hbg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,#2B1F15 0%,#0D0A08 70%);overflow:hidden}
+.hb{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;opacity:.55}
+.hscrim{position:absolute;inset:0;background:radial-gradient(62% 52% at 50% 50%,rgba(13,10,8,.78),rgba(13,10,8,.3) 70%,transparent 100%)}
+.pgbg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0D0A08;pointer-events:none}.pgbg .hb{opacity:.3}
+.c{isolation:isolate}
+.c::before{content:'';position:absolute;inset:-35%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 22% 18%,rgba(255,235,200,.16),transparent 42%),radial-gradient(circle at 85% 92%,rgba(184,105,90,.22),transparent 48%);animation:cglow 16s ease-in-out infinite alternate}
+@keyframes cglow{to{transform:translate(8%,6%) rotate(14deg) scale(1.08)}}
+.hb1{width:62vmax;height:62vmax;left:-18vmax;top:-26vmax;background:#C9964F;animation:hd1 19s ease-in-out infinite alternate}
+.hb2{width:52vmax;height:52vmax;right:-16vmax;top:6vmax;background:#B8695A;animation:hd2 23s ease-in-out infinite alternate}
+.hb3{width:58vmax;height:58vmax;left:18vw;bottom:-34vmax;background:#8A5C33;animation:hd3 27s ease-in-out infinite alternate}
+.hring{position:absolute;left:50%;top:50%;width:96vmin;height:96vmin;margin:-48vmin 0 0 -48vmin;border-radius:50%;border:1px solid rgba(230,194,143,.35);animation:hspin 70s linear infinite}
+.hring2{width:66vmin;height:66vmin;margin:-33vmin 0 0 -33vmin;border-color:rgba(230,194,143,.22);animation-duration:50s;animation-direction:reverse}
+.hring::after{content:'';position:absolute;top:-4px;left:50%;width:7px;height:7px;border-radius:50%;background:#F2D7A6;box-shadow:0 0 14px 3px rgba(242,215,166,.8)}
+.hdots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(242,215,166,.9) 0 1.2px,transparent 2px),radial-gradient(circle,rgba(242,215,166,.7) 0 1px,transparent 2px);background-size:180px 150px,260px 210px;background-position:0 0,70px 90px;opacity:.35;animation:htw 5s ease-in-out infinite alternate}
+.gold{background:linear-gradient(90deg,#F6E1B8,#D3A25E,#F6E1B8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wipe .8s cubic-bezier(.2,.8,.2,1) .35s backwards,shine 8s linear infinite}
+@keyframes hin{from{opacity:0;transform:translateY(26px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.hi{animation:hin 1.5s cubic-bezier(.2,.8,.2,1) backwards}
+.hi1{animation-delay:calc(var(--d) + .1s)}.hi2{animation-delay:calc(var(--d) + .9s)}.hi3{animation-delay:calc(var(--d) + 1.7s)}.hi4{animation-delay:calc(var(--d) + 2.4s)}.hi5{animation-delay:calc(var(--d) + 3s)}
+@media (prefers-reduced-motion:reduce){.hi{animation:none!important}}
+.hbtn{display:inline-block;border:1px solid rgba(230,194,143,.7);color:#F2D7A6;border-radius:999px;padding:14px 34px;font-weight:600;font-size:15px;transition:background .25s,color .25s}
+.hbtn:hover{background:#E6C28F;color:#1A120C}
+@keyframes hd1{to{transform:translate(20vw,16vh) scale(1.2)}}
+@keyframes hd2{to{transform:translate(-18vw,12vh) scale(1.3)}}
+@keyframes hd3{to{transform:translate(14vw,-14vh) scale(1.15)}}
+@keyframes hspin{to{transform:rotate(360deg)}}
+@keyframes htw{from{opacity:.15}to{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.hb,.hring,.hdots,.gold{animation:none!important}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes drift{to{transform:translate(70px,90px) scale(1.15)}}
+@keyframes shine{to{background-position:-200% 0}}
+.shine{background:linear-gradient(90deg,#8A5C33,#B07A3F,#8A5C33);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.lnk{background:none;border:0;font:inherit;cursor:pointer;padding:0;text-align:left;color:inherit}
+.lnk:hover,.pop{opacity:.7}
+.btn{transition:background .2s}.btn:hover{background:#6E4727}
+@media (prefers-reduced-motion:reduce){.pp,.pp .fw,.pp .fw img,.iris,.wp,.wp2,.spin,.par,#contacto{animation:none!important}.veil{display:none}.logo-build{animation:none}.rise,.ic,.orb,.shine,.scr{animation:none!important}}
+</style>
+
+<style>html,body{margin:0;background:#0D0A08}</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+
+<sc-if value="{{ showIntro }}" hint-placeholder-val="{{ true }}">
+<div class="veil" style="position:fixed;inset:0;z-index:50;background:#050403;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+<div class="logo-build" style="width:min(62vmin,520px);aspect-ratio:1/1">
+<img src="assets/b7e3e4a7988bbbda51d1262559cf2514.png" alt="CG Design" style="width:100%;height:100%;object-fit:cover;display:block">
+</div>
+<div style="font-family:'Poppins',sans-serif;font-size:14px;letter-spacing:.5em;color:#D9A877;animation:rise 1s ease 2.4s both">CG STUDIO</div>
+<button onClick="{{ skip }}" style="position:absolute;right:24px;bottom:24px;min-height:44px;padding:0 18px;background:transparent;border:1px solid rgba(217,168,119,.5);border-radius:999px;color:#D9A877;font-family:'Poppins',sans-serif;font-size:14px;cursor:pointer">Saltar</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+<div style="--d:{{heroDelay}};height:min(190vh,1500px);position:relative;z-index:2;background:linear-gradient(180deg,#0D0A08 0%,#0D0A08 55%,rgba(13,10,8,0) 100%)">
+<div class="hero" style="position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:24px;box-sizing:border-box;font-family:'Poppins',system-ui,sans-serif">
+<div class="hbg" aria-hidden="true"><i class="hb hb1"></i><i class="hb hb2"></i><i class="hb hb3"></i><i class="hdots"></i><i class="hscrim"></i></div>
+<h1 class="hi hi1 gold" style="position:relative;margin:0;font-weight:700;font-size:clamp(60px,12vw,168px);line-height:1.05;letter-spacing:-.04em;padding:0 .1em .1em">CG Studio</h1>
+<div class="hi hi2" style="position:relative;font-size:clamp(14px,1.8vw,22px);letter-spacing:.5em;text-transform:uppercase;color:#E6C28F;padding-left:.5em">Celena Gomez</div>
+<p class="hi hi3" style="position:relative;margin:10px 0 0;font-size:clamp(16px,1.7vw,22px);color:#F3EBE2;text-shadow:0 2px 22px rgba(0,0,0,.7);max-width:640px;line-height:1.5">Diseño, desarrollo e inteligencia artificial.<br>Ideas y soluciones tecnológicas.</p>
+<a class="hbtn hi hi4" href="#servicios" style="position:relative;margin-top:14px">Servicios</a>
+<span class="hi hi5" style="position:absolute;bottom:26px;left:0;right:0;font-size:14px;color:#E6C28F;letter-spacing:.3em">DESLIZÁ ↓</span>
+</div>
+</div>
+</sc-if>
+
+<div style="position:relative;overflow:clip;width:100%;box-sizing:border-box;padding:32px 24px;font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.55;color:#F3EBE2">
+<div class="pgbg" aria-hidden="true"><i class="hb hb1"></i><i class="hb hb2"></i><i class="hb hb3"></i></div>
+<div style="position:relative;z-index:1;max-width:1280px;margin:0 auto;background:transparent;border-radius:44px;overflow:clip;display:flex;flex-wrap:wrap">
+
+
+
+<!-- MAIN -->
+<main id="inicio" style="flex:1 1 480px;min-width:0;box-sizing:border-box;padding:40px 36px 48px">
+
+
+<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+<div style="margin:32px 0 8px;background:transparent;overflow:hidden;position:relative;height:440px;perspective:1400px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)" aria-label="Proyectos destacados">
+<img class="cfs" src="assets/4a75223010d2905e3e0a396af2fe3ed4.png" alt="Edu Context">
+<img class="cfs" src="assets/fa075ff6a35983fb190023891f2c5450.png" alt="GastronomIA">
+<img class="cfs" src="assets/4de5e462569da721c6cab0ffd04a7b8a.png" alt="Buenos Aires">
+<img class="cfs" src="assets/d6a9a780df31904513aeb709f5849f3f.jpg" alt="Meli Analytics">
+<div class="cfw" aria-hidden="true">WEB</div>
+<div class="cfw" aria-hidden="true">IA</div>
+<div class="cfw" aria-hidden="true">DISEÑO</div>
+<div class="cfw" aria-hidden="true">DATOS</div>
+<div style="position:absolute;left:0;right:0;bottom:18px;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:16px;color:#E6C28F"><span class="pill">6 áreas de trabajo</span><span class="pill">5 proyectos online</span><span class="pill">Desde Argentina</span></div>
+</div>
+</sc-if>
+
+<div id="servicios" style="scroll-margin-top:16px"></div>
+
+<!-- GRILLA DE ÁREAS -->
+<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+<p style="margin:44px 0 16px;font-size:16px;color:#E0D0BC">6 áreas de trabajo y quién está detrás · tocá una para ver qué incluye</p>
+<div class="grid3" style="padding-bottom:12px">
+<sc-for list="{{ areas }}" as="a" hint-placeholder-count="6">
+<button class="c scr" onClick="{{ a.open }}" style="{{ a.cardStyle }}">
+<span class="tag" style="{{ a.tagStyle }}">{{ a.tag }}</span>
+<span style="display:block;margin-top:28px;font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.015em;max-width:260px">{{ a.title }}</span>
+<svg class="ic" aria-hidden="true" width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="{{ a.ink }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.icon }}"/></svg>
+<span style="margin-top:auto;padding-top:22px;font-size:16px;font-weight:600">Ver qué incluye →</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- DETALLE DE UN ÁREA -->
+<sc-if value="{{ showDetail }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:36px;animation:{{ detailAnim }} .6s cubic-bezier(.2,.8,.2,1) both">
+<button class="lnk" onClick="{{ goHome }}" style="display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:#E8DCCD;min-height:44px">← Volver a las áreas</button>
+<div class="iris" style="{{ current.panelStyle }}">
+<span class="tag" style="{{ current.tagStyle }}">{{ current.tag }}</span>
+<h2 class="wp" style="margin:20px 0 10px;font-size:clamp(30px,4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:560px">{{ current.title }}</h2>
+<p class="wp2" style="margin:0;font-size:18px;max-width:520px">{{ current.tagline }}</p>
+<svg class="spin" aria-hidden="true" width="150" height="150" viewBox="0 0 48 48" fill="none" stroke="{{ current.ink }}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:32px;bottom:24px;opacity:.35"><path d="{{ current.icon }}"/></svg>
+</div>
+
+<sc-if value="{{ current.hasBody }}" hint-placeholder-val="{{ false }}">
+<p style="margin:32px 0 0;font-size:20px;line-height:1.6;max-width:720px;color:#E8DCCD">{{ current.body }}</p>
+<p style="margin:16px 0 0;font-size:20px;line-height:1.6;max-width:720px;color:#E8DCCD">{{ current.body2 }}</p>
+<p style="margin:20px 0 0;font-size:24px;line-height:1.35;font-weight:600;max-width:720px;color:#E6C28F">{{ current.quote }}</p>
+</sc-if>
+
+<sc-if value="{{ current.hasItems }}" hint-placeholder-val="{{ true }}">
+<p style="margin:36px 0 16px;font-size:16px;color:#E0D0BC">Esto es lo que puedo hacer</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<sc-for list="{{ current.items }}" as="it" hint-placeholder-count="5">
+<sc-if value="{{ it.has }}" hint-placeholder-val="{{ true }}">
+<button class="c" onClick="{{ it.go }}" style="{{ it.style }}">
+<span style="font-size:16px;font-weight:600;opacity:.85">{{ it.n }}</span>
+<span style="display:block;margin-top:14px;font-size:21px;line-height:1.3;font-weight:600">{{ it.text }}</span>
+<span style="display:block;margin-top:12px;font-size:16px;font-weight:600;color:#E6C28F">Ver ejemplos →</span>
+</button>
+</sc-if>
+<sc-if value="{{ it.hasNot }}" hint-placeholder-val="{{ false }}">
+<div style="{{ it.style }}">
+<span style="font-size:16px;font-weight:600;opacity:.85">{{ it.n }}</span>
+<span style="display:block;margin-top:14px;font-size:21px;line-height:1.3;font-weight:600">{{ it.text }}</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+
+<div id="ejemplos" style="scroll-margin-top:16px"></div>
+<sc-if value="{{ current.showEx }}" hint-placeholder-val="{{ false }}">
+<div class="iris" style="margin-top:36px;background:linear-gradient(160deg,#120E0B,#2B2019);color:#F3EBE2;border-radius:32px;padding:32px 28px 12px">
+<p class="wp" style="margin:0 0 24px;font-size:22px;font-weight:700;letter-spacing:-.01em;color:#E6C28F">Ejemplos · {{ current.exTitle }}</p>
+<div style="column-width:220px;column-gap:16px">
+<sc-for list="{{ current.ex }}" as="w" hint-placeholder-count="4">
+<figure class="pp" style="margin:0 0 24px;break-inside:avoid">
+<div class="fw"><sc-if value="{{ w.isImg }}" hint-placeholder-val="{{ true }}"><img src="{{ w.src }}" alt="{{ w.title }}" style="display:block;width:100%;height:auto"></sc-if><sc-if value="{{ w.isVid }}" hint-placeholder-val="{{ false }}"><video src="{{ w.src }}" autoplay loop muted playsinline style="display:block;width:100%;height:auto"></video></sc-if></div>
+<figcaption style="padding:10px 4px 0;font-size:16px;font-weight:500;color:#D9C7B3">{{ w.title }}</figcaption>
+</figure>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+<a class="btn" href="#contacto" style="background:#8A5C33;color:#FFF7EE;border-radius:999px;padding:14px 34px;font-weight:600;font-size:15px">Hablemos de esto →</a>
+<button class="lnk" onClick="{{ goHome }}" style="font-size:16px;font-weight:600;color:#E8DCCD;min-height:44px">Ver otras áreas</button>
+</div>
+<div style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(230,194,143,.2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px">
+<button class="lnk" onClick="{{ goPrev }}" style="font-weight:600;font-size:14px;min-height:44px;color:#D9C7B3">← {{ prevLabel }}</button>
+<div style="display:flex;gap:2px">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+<button onClick="{{ d.open }}" aria-label="{{ d.label }}" style="width:26px;height:44px;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="{{ d.dotStyle }}"></span></button>
+</sc-for>
+</div>
+<button class="lnk" onClick="{{ goNext }}" style="font-weight:600;font-size:14px;min-height:44px;color:#E6C28F">{{ nextLabel }} →</button>
+</div>
+</div>
+</sc-if>
+
+<!-- PROYECTOS -->
+<h2 id="proyectos" style="margin:56px 0 4px;font-size:28px;font-weight:700;letter-spacing:-.015em">Ideas que se convirtieron en proyectos.</h2>
+<p style="margin:0 0 16px;font-size:16px;color:#E0D0BC">Una selección de trabajos donde la creatividad y la tecnología se encuentran.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px">
+<button onClick="{{ tabDev }}" style="{{ tabDevStyle }}">Desarrollo y datos</button>
+<button onClick="{{ tabDes }}" style="{{ tabDesStyle }}">Diseño</button>
+</div>
+<sc-if value="{{ showDev }}" hint-placeholder-val="{{ true }}">
+<div class="grid3">
+<a class="c scr" href="https://educontext-cloud-db0273.webflow.io/" target="_blank" rel="noopener" style="min-height:250px;background:linear-gradient(145deg,#3A2426,#5E3C3A);color:#F8DCD2;">
+<img class="pimg" src="assets/4a75223010d2905e3e0a396af2fe3ed4.png" alt="Captura de edu">
+<span class="tag">PLATAFORMA CON CHATBOT</span>
+<span style="display:block;margin-top:24px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.015em;">Edu Context</span>
+<span style="display:block;margin-top:10px;font-size:16px;line-height:1.5">Te enseña a usar inteligencia artificial y te ayuda a armar los prompts que le das a la IA. Tiene su chatbot integrado con Chatbase.</span>
+<span style="margin-top:auto;padding-top:16px;font-size:16px;font-weight:600">Ver proyecto →</span>
+</a>
+<a class="c scr" href="https://gastronomia-ia.vercel.app/" target="_blank" rel="noopener" style="min-height:250px;background:#3A2A20;color:#FFF7EE;">
+<img class="pimg" src="assets/fa075ff6a35983fb190023891f2c5450.png" alt="Captura de gastro">
+<span class="tag" style="color:#F2C48D">PLATAFORMA CON ASISTENTE</span>
+<span style="display:block;margin-top:24px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.015em;;color:#F2C48D">GastronomIA</span>
+<span style="display:block;margin-top:10px;font-size:16px;line-height:1.5">Una plataforma con su propio asistente de IA, Foody, que tiene su propia red neuronal.</span>
+<span style="margin-top:auto;padding-top:16px;font-size:16px;font-weight:600">Ver proyecto →</span>
+</a>
+<a class="c scr" href="https://gomezcelena21.github.io/meli-analytics/" target="_blank" rel="noopener" style="min-height:250px;background:linear-gradient(145deg,#3E3018,#7A6030);color:#F6E3B4;">
+<img class="pimg" src="assets/d6a9a780df31904513aeb709f5849f3f.jpg" alt="Captura de Meli Analytics">
+<span class="tag">ANÁLISIS DE DATOS</span>
+<span style="display:block;margin-top:24px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.015em;">Meli Analytics</span>
+<span style="display:block;margin-top:10px;font-size:16px;line-height:1.5">Análisis de datos de Mercado Libre.</span>
+<span style="margin-top:auto;padding-top:16px;font-size:16px;font-weight:600">Ver proyecto →</span>
+</a>
+<a class="c scr" href="https://gomezcelena21.github.io/buenos-aires-turismo/" target="_blank" rel="noopener" style="min-height:250px;background:linear-gradient(145deg,#4A2A1E,#8A5236);color:#FFE8D6;">
+<img class="pimg" src="assets/4de5e462569da721c6cab0ffd04a7b8a.png" alt="Captura de ba">
+<span class="tag">SITIO WEB TURÍSTICO</span>
+<span style="display:block;margin-top:24px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.015em">Buenos Aires</span>
+<span style="display:block;margin-top:10px;font-size:16px;line-height:1.5">Folleto y sitio web con Caminito, La Boca y San Telmo, y dónde comer y comprar.</span>
+<span style="margin-top:auto;padding-top:16px;font-size:16px;font-weight:600">Ver proyecto →</span>
+</a>
+<a class="c scr" href="https://gomezcelena21.github.io/Rompecabezas-vocales/" target="_blank" rel="noopener" style="min-height:250px;background:linear-gradient(145deg,#2E2420,#5C4538);color:#F3E1CD;">
+<img class="pimg" src="assets/0d5be20c10f4f650dba6371ac6214d29.jpg" alt="Captura del rompecabezas">
+<span class="tag">JUEGO EDUCATIVO</span>
+<span style="display:block;margin-top:24px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.015em">Rompecabezas de vocales</span>
+<span style="display:block;margin-top:10px;font-size:16px;line-height:1.5">Un juego de rompecabezas para aprender las vocales en lengua de señas argentina (LSA).</span>
+<span style="margin-top:auto;padding-top:16px;font-size:16px;font-weight:600">Ver proyecto →</span>
+</a>
+<a class="c scr" href="https://github.com/gomezcelena21" target="_blank" rel="noopener" style="background:linear-gradient(145deg,#120E0B,#3A2A20);color:#F2C48D;justify-content:center">
+<span class="tag">Y MUCHO MÁS</span>
+<span style="display:block;margin-top:20px;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.015em">Más proyectos en mi GitHub</span>
+<span style="display:block;margin-top:12px;font-size:16px;line-height:1.5;color:#E8DCCD">Código, análisis y prototipos que voy sumando.</span>
+<span style="margin-top:auto;padding-top:16px;font-size:16px;font-weight:600">Ver GitHub →</span>
+</a>
+</div>
+</sc-if>
+<sc-if value="{{ showDes }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ showCats }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0 0 16px;font-size:16px;color:#E0D0BC">Elegí una categoría para ver todo lo que hice.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px">
+<sc-for list="{{ catCards }}" as="k" hint-placeholder-count="7">
+<button class="c" onClick="{{ k.open }}" style="{{ k.style }}">
+<span style="display:block;height:200px;overflow:hidden;border-radius:18px;background:#fff"><img src="{{ k.cover }}" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></span>
+<span style="display:block;padding:0 6px;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em">{{ k.title }}</span>
+<span style="display:block;padding:0 6px;font-size:16px;font-weight:600;opacity:.8">{{ k.count }} →</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ showCat }}" hint-placeholder-val="{{ false }}">
+<div style="animation:rise .5s ease backwards">
+<button class="lnk" onClick="{{ catBack }}" style="font-size:14px;font-weight:600;color:#E6C28F;min-height:44px">← Todas las categorías</button>
+<h3 style="margin:8px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.015em">{{ catView.title }}</h3>
+<p style="margin:0 0 20px;font-size:16px;color:#E0D0BC">{{ catView.desc }}</p>
+<div style="column-width:230px;column-gap:20px">
+<sc-for list="{{ catView.items }}" as="w" hint-placeholder-count="6">
+<figure style="margin:0 0 24px;break-inside:avoid">
+<sc-if value="{{ w.isImg }}" hint-placeholder-val="{{ true }}"><img src="{{ w.src }}" alt="{{ w.title }}" style="display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 10px 28px rgba(90,60,30,.16)"></sc-if><sc-if value="{{ w.isVid }}" hint-placeholder-val="{{ false }}"><video src="{{ w.src }}" autoplay loop muted playsinline style="display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 10px 28px rgba(90,60,30,.16)"></video></sc-if>
+<figcaption style="padding:10px 4px 0;font-size:16px;font-weight:500;color:#E8DCCD">{{ w.title }}</figcaption>
+</figure>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</sc-if>
+
+<!-- CONTACTO -->
+<section id="contacto" class="scr" style="margin-top:56px;background:linear-gradient(145deg,#120E0B,#2B2019);color:#F3EBE2;border-radius:28px;padding:36px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+<div style="flex:1 1 300px;min-width:0">
+<h2 style="margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:700;letter-spacing:-.015em">¿Tenés una idea?<br><span style="color:#E8C9A0">Hagámosla realidad.</span></h2>
+<div style="display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-size:14px;color:#D8CABB">
+<a href="https://instagram.com/celenaagomez_" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center">Instagram</a>
+<a href="https://github.com/gomezcelena21" style="min-height:44px;display:flex;align-items:center">GitHub</a>
+<a href="https://www.linkedin.com/in/celena-gomez/" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center">LinkedIn</a>
+</div>
+</div>
+<a href="mailto:celenag.digital@gmail.com" style="background:#E8C9A0;color:#14100D;border-radius:999px;padding:14px 34px;font-weight:600;font-size:15px">Contactar ahora →</a>
+</section>
+
+</main>
+</div>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+state = { skipped: false, sel: null, tab: 'dev', n: 0, dir: 1, cat: null, it: null };
+renderVals() {
+const intro = this.props.intro ?? true;
+const skipped = this.state.skipped;
+const IDS = ['s1','s2','s3','s4','s5','sobre'];
+const open = (id) => () => this.setState((st) => {
+const from = IDS.indexOf(st.sel), to = IDS.indexOf(id);
+return { sel: id, it: null, n: (st.n || 0) + 1, dir: from < 0 || to >= from ? 1 : -1 };
+}, () => {
+const el = document.getElementById('servicios');
+if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+const W = {
+folleto: { src:'assets/b4da3727c945e366428e80391bd97847.png', title:'Folleto turístico A4 · Buenos Aires' },
+portada: { src:'assets/b3dae6c8e88aa08687e7bb0da47e5559.png', title:'Portada de libro de poemas' },
+foody1: { src:'assets/1d228a9c2f43c0855555e5af665fa672.png', title:'Pieza de comunicación · Foody' },
+foody2: { src:'assets/7c02dd73b0ebefd2242140f116886172.png', title:'Imagen de marca · Foody' },
+tanka: { src:'assets/c1bdf639771c43852fc337ee47a51da2.png', title:'Logo · Tanka Estudio' },
+nanoM: { src:'assets/804b7c1d53776cc9c174000513471fa6.png', title:'Logo monograma · Nano Cell' },
+nanoC: { src:'assets/9075c638115c0985007c02cbeb446d23.png', title:'Logo · Nano Cell' },
+nanoS: { src:'assets/d391e47d1120773928abaa5292d6085e.png', title:'Logo sello · Nano Cell' },
+dulce: { src:'assets/b352a0ef0bff70377b4362553f1a6902.png', title:'Identidad · Dulce Chica' },
+cosm: { src:'assets/9d30e3318ff496d05de36c73a031a57f.png', title:'Logo · Celena Cosmetics' },
+guia: { src:'assets/32e35825ddbe8248fcfa0c13581a185b.png', title:'Presentación · Guía de Inteligencia Artificial' },
+mPan: { src:'assets/d3b2b11b9ae2ba9033f029b44322c89c.jpg', title:'Menú de panadería · Dulce Chica' },
+mAlf: { src:'assets/512907b00dd516c0f44978a4507988be.jpg', title:'Menú de alfajores · Dulce Chica' },
+mBiz: { src:'assets/be6a9dcba5bf3d9eef73487b6a10eeaf.jpg', title:'Menú de bizcochitos · Dulce Chica' },
+mTar: { src:'assets/4ac317dc564798e9eb94c6933ddf1192.jpg', title:'Menú de tartas · Dulce Chica' },
+mBom: { src:'assets/8b4e667ca3c48163f4990ca4ba93183d.jpg', title:'Menú de bombones · Dulce Chica' },
+mNum: { src:'assets/2f6f9bde3732798bedab15749743207e.png', title:'Menú de tortas · Dulce Chica' },
+nanoG: { src:'assets/2532803b1ff0098022aea1f898ed5a61.png', title:'Logo · Nano Cell (versión glitch)' },
+fixA: { src:'assets/48af7e204784272b68c1158925a4c4cc.png', title:'Logo · Fix Mobile' },
+yael: { src:'assets/49ceeb3acdff15071d62db258ac1fac4.png', title:'Logo · Yael Amari' },
+rs: { src:'assets/80125c8bf0096c01925b9f625dc301e4.png', title:'Logo sello · Ricardo Salinas' },
+fm: { src:'assets/ed10bc8d642bc0b61560139126bc2f86.png', title:'Monograma · FM' },
+maq5: { src:'assets/221d238ea037391bb07bbbd53dca2824.jpg', title:'Combo de maquillaje · 5 productos' },
+maq9: { src:'assets/220a3df177c2dbcc51ed1c7ea0ca83e5.jpg', title:'Combo de maquillaje · 9 productos' },
+maq12: { src:'assets/ca6e5d097cc490840c29dd0074d49c26.jpg', title:'Combo de maquillaje · 12 productos' },
+mani7: { src:'assets/a34f9911ec17b86c3727348fca36271f.jpg', title:'Combo de manicura' },
+mix3: { src:'assets/d35580febec2512cdb7c0a1d28942820.jpg', title:'Combo mixto · 3 productos' },
+mix8: { src:'assets/ef89eaedf4ce7b08cb77052a3cec9399.jpg', title:'Combo mixto · 8 productos' },
+mix15: { src:'assets/ddb8b65cee91fbd45cee5daaaa050466.jpg', title:'Combo mixto · 15 productos' },
+preB: { src:'assets/1c9a1b2488df564ed4263fe71a4ddbd6.jpg', title:'Lista de precios · billeteras' },
+pre: { src:'assets/02a894eab28b491bbd8335cecf37f28d.jpg', title:'Lista de precios · accesorios' },
+cupon: { src:'assets/78bec63d763588afb8d591240a05272f.png', title:'Cupón de descuento' },
+invMa: { src:'assets/b082ac75384409ea2888dc320929765a.png', title:'Invitación de cumpleaños · tropical' },
+invMt: { src:'assets/cb520cd927e2d87f64869ecb3fd85e7f.png', title:'Invitación de cumpleaños · isla' },
+invMb: { src:'assets/9bf04bb2f9900c54b354bce21976766e.png', title:'Invitación de cumpleaños · aventura' },
+invA: { src:'assets/54ae8fe7462b1145b993031ee0b61c0c.png', title:'Invitación de cumpleaños infantil' },
+invB: { src:'assets/7dab44227339f988f3cc651f3098d511.png', title:'Invitación · revelación de género' },
+rifa: { src:'assets/8a586bf72fd08b400df8083810d62046.png', title:'Historia de Instagram · Gran Rifa' },
+seg1: { src:'assets/68f6a1e2af50af30f2c246695cd52696.png', title:'Post de Instagram · crecimiento' },
+cumple: { src:'assets/23b75f35d9598a5065b2ab198cfc9f1b.jpg', title:'Invitación de cumpleaños ilustrada' },
+egres: { src:'assets/52fc2d7ea0ae655c913358b2ec16006c.jpg', title:'Invitación · fiesta de egresados' },
+comu: { src:'assets/9cab1f34266a6ab808bc4b61bec4f4ee.jpg', title:'Invitación · primera comunión' },
+igserv: { src:'assets/d96531650c682c2f4dbc584b6618bf81.mp4', vid:true, title:'Post animado de Instagram · servicios de diseño' },
+flyer: { src:'assets/7cc60d0e2d0afd07225c1706c2bb29be.jpg', title:'Flyer · servicio técnico' },
+dash: { src:'assets/c5e74b348b0f0c2b17e0c0a81444b045.jpg', title:'Dashboard · visualización de datos' },
+romp: { src:'assets/0d5be20c10f4f650dba6371ac6214d29.jpg', title:'Póster · Rompecabezas de señas' },
+meli1: { src:'assets/d6a9a780df31904513aeb709f5849f3f.jpg', title:'Meli Analytics · portada del análisis' },
+meli2: { src:'assets/478e2da1b0682e86255b1cab42c364c7.jpg', title:'Meli Analytics · metodología' },
+meli3: { src:'assets/07e00e978e6adde4c49c4a6acca6506b.jpg', title:'Meli Analytics · ventas y precios por categoría' },
+meli4: { src:'assets/23b9e8671ca027439f19af61c5201a77.jpg', title:'Meli Analytics · publicaciones y envío gratis' },
+meli5: { src:'assets/a84a74761808f470521b0f8d8cf1e3d6.jpg', title:'Meli Analytics · principales hallazgos' },
+seg2: { src:'assets/eba5f4a59d02736cd9f76cdcbffe3996.png', title:'Post de Instagram · promoción' },
+gracias: { src:'assets/5aec5d033e42c5ffe3857cf31bd79eb5.png', title:'Tarjeta de agradecimiento · Celena Cosmetics' },
+mundial: { src:'assets/ffc2ab1ee818f4f08b09160ea85c8ca8.png', title:'Infografía · modelo de predicción Mundial 2026' },
+celAi: { src:'assets/1c64725964d7389e7259a3a44fa63fdd.png', title:'Banner · Celena AI' },
+pIntro: { src:'assets/e64c2d670cc04502f1ebf30a92fc7da0.png', title:'Introducción a la Inteligencia Artificial' },
+pTipos: { src:'assets/ec1d3fe378d47350477ad805a3aa3a7a.png', title:'Tipos de Inteligencia Artificial' },
+pImp: { src:'assets/47d4aa943740e6faea83ce6c82e3033d.png', title:'Impacto en la sociedad' },
+pPrompt: { src:'assets/28fb97076a7631a03bb5bb52233f0c04.png', title:'Presentación · Cómo crear un buen prompt' },
+pEstilo: { src:'assets/8e9f48bd221f25c9defbdfd2a5cc8e71.png', title:'Prompt: estilo, rol y formato' },
+pCiu1: { src:'assets/e3462ee5ab4debeecc6c3f99c48bd40b.png', title:'Prototipo web · Ciudad 2150' },
+pCiu3: { src:'assets/039eab5b17a9fb3747a95530f3de3a01.png', title:'Prototipo web · Texto a imagen' },
+pArq1: { src:'assets/c686c257677ac4c0218f0ff8a692f589.png', title:'GastronomIA · el corazón del proyecto' },
+pArq3: { src:'assets/fbfd581179dba2a7bfccae4381a9a819.png', title:'GastronomIA · tipos de usuarios' },
+poster: { src:'assets/f6ba495c67d79c61ef24496cca9c2b28.png', title:'Póster · Buenos Aires' },
+edu: { src:'assets/4a75223010d2905e3e0a396af2fe3ed4.png', title:'Plataforma · Edu Context' },
+gastro: { src:'assets/fa075ff6a35983fb190023891f2c5450.png', title:'Plataforma · GastronomIA' },
+ba: { src:'assets/4de5e462569da721c6cab0ffd04a7b8a.png', title:'Sitio web · Buenos Aires' },
+hkp: { src:'assets/9e09ecd4c3c84217f2f9fd8ac3303f61.png', title:'Reconocimiento · HKP Week 2025, Hilton' },
+arq: { src:'assets/f5ed6680e7ce629870f1156b6f84d280.png', title:'Arquitectura · GastronomIA' }
+};
+Object.keys(W).forEach(k => { W[k].isVid = !!W[k].vid; W[k].isImg = !W[k].vid; });
+const CATS = [
+{ id:'logos', title:'Logos e identidad', desc:'Logos y marcas que armé para emprendimientos y negocios.', bg:'linear-gradient(145deg,#2B2015,#4F3A22)', ink:'#F2D7A6', items:[W.tanka,W.nanoM,W.nanoG,W.dulce,W.cosm,W.nanoC,W.nanoS,W.fixA,W.fm,W.foody2] },
+{ id:'menus', title:'Menús y cartas', desc:'Menús de comida con fotos y precios.', bg:'linear-gradient(145deg,#3A2120,#68403A)', ink:'#F6CDBB', items:[W.mPan,W.mTar,W.mBom,W.mNum,W.mAlf,W.mBiz] },
+{ id:'catalogos', title:'Catálogos y promociones', desc:'Combos, listas de precios y cupones para venta de productos.', bg:'linear-gradient(145deg,#4A2E2E,#7A5048)', ink:'#FBDDD2', items:[W.maq5,W.maq9,W.maq12,W.mani7,W.mix3,W.mix8,W.mix15,W.preB,W.pre,W.cupon] },
+{ id:'invit', title:'Invitaciones', desc:'Invitaciones sociales para cumpleaños y celebraciones.', bg:'linear-gradient(145deg,#7E5330,#946238)', ink:'#FFF7EE', items:[W.invMa,W.invMt,W.invMb,W.invA,W.invB,W.cumple,W.egres,W.comu] },
+{ id:'redes', title:'Redes sociales', desc:'Historias, posts y piezas para comunicar en redes.', bg:'linear-gradient(145deg,#5E4838,#78604C)', ink:'#FFF7EE', items:[W.rifa,W.seg1,W.igserv,W.gracias,W.mundial,W.celAi,W.foody1,W.romp] },
+{ id:'pres', title:'Presentaciones e infografías', desc:'Presentaciones, láminas y prototipos de sitios.', bg:'linear-gradient(145deg,#120E0B,#2B2019)', ink:'#E8C9A0', items:[W.guia,W.pIntro,W.pTipos,W.pImp,W.pPrompt,W.pEstilo,W.pCiu1,W.pCiu3,W.arq,W.pArq1,W.pArq3] },
+{ id:'plat', title:'Plataformas y sitios web', desc:'Capturas de las plataformas y sitios que diseñé y desarrollé.', bg:'linear-gradient(145deg,#3A2A20,#5A4030)', ink:'#F2C48D', items:[W.gastro,W.edu,W.ba,W.pCiu1,W.meli1,W.meli3,W.meli4] },
+{ id:'edit', title:'Editorial y reconocimientos', desc:'Portadas, folletos, pósters y piezas de reconocimiento.', bg:'linear-gradient(145deg,#4A3520,#7A5C38)', ink:'#FFEBCB', items:[W.portada,W.folleto,W.poster,W.hkp,W.flyer] }
+];
+const IW = {
+s1: { 'Tarjetas personales y comerciales':[W.gracias,W.hkp], 'Invitaciones sociales y empresariales':[W.invMa,W.invMt,W.invMb,W.invA,W.invB,W.cumple,W.egres,W.comu], 'Flyers y folletos':[W.folleto,W.poster,W.cupon,W.flyer,W.igserv], 'Menús y catálogos':[W.mPan,W.mTar,W.mBom,W.mNum,W.mAlf,W.mBiz,W.maq5,W.maq9,W.maq12,W.mani7,W.mix3,W.mix8,W.mix15], 'Presentaciones':[W.guia,W.pIntro,W.pTipos,W.pImp,W.pPrompt,W.pEstilo], 'Papelería comercial':[W.pre,W.preB,W.cupon,W.gracias] },
+s2: { 'Identidad visual':[W.tanka,W.nanoM,W.dulce,W.cosm,W.nanoS], 'Logos':[W.tanka,W.nanoM,W.nanoG,W.dulce,W.cosm,W.nanoC,W.nanoS,W.fixA,W.fm], 'Imagen de marca':[W.foody2,W.dulce,W.cosm,W.nanoM], 'Contenido para redes sociales':[W.rifa,W.seg1,W.igserv,W.gracias,W.mundial,W.celAi,W.foody1], 'Piezas publicitarias':[W.cupon,W.maq5,W.maq12,W.mix8,W.mani7] },
+s3: { 'Landing pages':[W.gastro,W.edu,W.pCiu1], 'Sitios web':[W.ba,W.edu,W.gastro], 'Aplicaciones y sistemas':[W.gastro,W.edu,W.romp], 'UX/UI':[W.gastro,W.ba,W.edu,W.pCiu1] },
+s4: { 'Chatbots y asistentes':[W.gastro,W.pArq1], 'Integración de IA':[W.arq,W.pArq1,W.pArq3,W.edu], 'Redes neuronales':[W.arq,W.pArq3], 'Experimentación y desarrollo tecnológico':[W.pCiu1,W.pCiu3,W.mundial,W.celAi] },
+s5: { 'Análisis de datos':[W.meli1,W.meli2,W.meli3,W.meli4,W.meli5,W.mundial], 'Dashboards':[W.dash,W.meli3,W.meli4] }
+};
+const goCat = (id) => () => this.setState({ tab:'des', cat:id }, () => { const el = document.getElementById('proyectos'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior:'smooth', block:'start' }); });
+const D = [
+{ id:'s1', tag:'01 · SERVICIO', short:'Diseño gráfico y editorial', title:'Diseño gráfico y editorial', tagline:'Piezas visuales que comunican.', bg:'linear-gradient(145deg,#2B2015,#4F3A22)', ink:'#F2D7A6', tint:'#FBF0DC',
+icon:'M36 6 14 28l6 6L42 12z M14 28c-5 0-8 3-8 7 0 3-1 5-3 6 5 2 13 1 15-4 1-3 0-6-4-9z',
+works:[W.hkp,W.mPan,W.mTar,W.mBom,W.mNum,W.mAlf,W.mBiz,W.folleto,W.portada,W.guia], items:['Tarjetas personales y comerciales','Invitaciones sociales y empresariales','Flyers y folletos','Menús y catálogos','Presentaciones','Papelería comercial'] },
+{ id:'s2', tag:'02 · SERVICIO', short:'Branding', title:'Branding y comunicación visual', tagline:'Construí una marca con identidad.', bg:'linear-gradient(145deg,#3A2120,#68403A)', ink:'#F6CDBB', tint:'#FBE6DD',
+icon:'M14 8h20l8 11-18 22L6 19z M6 19h36M18 8l6 11 6-11M24 41 18 19m6 22 6-22',
+works:[W.tanka,W.nanoM,W.dulce,W.cosm,W.nanoC,W.nanoS,W.foody1,W.foody2], items:['Identidad visual','Logos','Imagen de marca','Contenido para redes sociales','Piezas publicitarias'] },
+{ id:'s3', tag:'03 · SERVICIO', short:'Diseño y desarrollo digital', title:'Diseño y desarrollo digital', tagline:'Sitios web, aplicaciones y plataformas.', bg:'linear-gradient(145deg,#4A2F18,#8A5C30)', ink:'#FFF1DD', tint:'#F3E6D8',
+icon:'M10 8h28a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M4 38h40M20 16l-6 8 6 8M28 16l6 8-6 8',
+items:['Landing pages','Sitios web','Tiendas online','Aplicaciones y sistemas','UX/UI'] },
+{ id:'s4', tag:'04 · SERVICIO', short:'IA e innovación', title:'Inteligencia artificial e innovación', tagline:'Soluciones inteligentes para un mundo en evolución.', bg:'linear-gradient(145deg,#0D0A08,#2E2218 60%,#4A3524)', ink:'#E8C9A0', tint:'#EFE8E0',
+icon:'M15 12h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z M19 19h10v10H19z M18 6v6m6-6v6m6-6v6M18 36v6m6-6v6m6-6v6M6 18h6m-6 6h6m-6 6h6m24-12h6m-6 6h6m-6 6h6',
+items:['Chatbots y asistentes','Automatizaciones','Integración de IA','Redes neuronales','Experimentación y desarrollo tecnológico'], works:[W.arq] },
+{ id:'s5', tag:'05 · SERVICIO', short:'Datos y soluciones', title:'Datos y soluciones a medida', tagline:'Convertí tus datos en oportunidades.', bg:'linear-gradient(145deg,#2E2420,#5C4538)', ink:'#F3E1CD', tint:'#F6E4DE',
+icon:'M6 42h36 M9 28h6v14H9z M21 20h6v22h-6z M33 12h6v30h-6z M10 18l10-8 8 4 12-9m0 0h-7m7 0v7',
+items:['Análisis de datos','Dashboards','Herramientas digitales','Soluciones para emprendimientos y negocios'] },
+{ id:'sobre', tag:'SOBRE CG STUDIO', short:'Sobre CG', title:'Creatividad, tecnología e innovación con propósito.', tagline:'Quién soy.', bg:'linear-gradient(145deg,#4A2E2E,#7A5048)', ink:'#FBDDD2', tint:'#FBEDE8',
+icon:'M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z',
+items:[], body:'Creo que la tecnología tiene sentido cuando mejora la vida de las personas. Por eso diseño, desarrollo y exploro soluciones digitales que combinan creatividad, innovación y pensamiento tecnológico.', body2:'Detrás de CG Studio estoy yo, Celena: diseño y desarrollo cada proyecto, combinando mi criterio con las herramientas actuales.', quote:'Crear tecnología para las personas: herramientas accesibles que mejoren su vida.' }
+];
+const base = intro && !skipped ? 3.6 : 0.1;
+const areas = D.map((d, i) => ({
+id: d.id, tag: d.tag, title: d.title, icon: d.icon, ink: d.ink,
+cardStyle: 'background:' + d.bg + ';color:' + d.ink + ';',
+tagStyle: 'color:' + d.ink + ';',
+open: open(d.id)
+}));
+const sel = D.find((d) => d.id === this.state.sel);
+const current = sel ? {
+tag: sel.tag, title: sel.title, tagline: sel.tagline, icon: sel.icon, ink: sel.ink,
+tagStyle: 'color:' + sel.ink + ';',
+panelStyle: 'position:relative;overflow:hidden;margin-top:8px;border-radius:32px;padding:40px 36px 44px;box-sizing:border-box;background:' + sel.bg + ';color:' + sel.ink + ';',
+hasBody: !!sel.body, body: sel.body || '', body2: sel.body2 || '', quote: sel.quote || '',
+hasItems: sel.items.length > 0, hasWorks: false, works: [],
+showEx: !!(this.state.it !== null && (IW[sel.id] || {})[sel.items[this.state.it]]), exTitle: this.state.it !== null ? sel.items[this.state.it] : '', ex: this.state.it !== null ? ((IW[sel.id] || {})[sel.items[this.state.it]] || []) : [],
+items: sel.items.map((t, i) => { const has = !!((IW[sel.id] || {})[t]); const on = this.state.it === i; return { n: String(i + 1).padStart(2, '0'), text: t, has, hasNot: !has, go: () => this.setState((st) => ({ it: st.it === i ? null : i }), () => { if (this.state.it !== null) { const el = document.getElementById('ejemplos'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }), style: '--r:' + (i % 2 ? 4 : -4) + 'deg;animation:pop .8s cubic-bezier(.2,.8,.2,1) ' + (0.5 + i * 0.1).toFixed(2) + 's backwards;flex:1 1 220px;min-width:0;box-sizing:border-box;padding:22px;border-radius:22px;background:rgba(243,235,226,.08);box-shadow:0 0 0 1px rgba(230,194,143,.3) inset;color:#F3EBE2;' + (has ? 'min-height:150px;border:0;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;' : '') + (on ? 'box-shadow:0 0 0 2.5px #E6C28F inset;background:rgba(230,194,143,.16);' : '') };})
+} : { tag:'', title:'', tagline:'', icon:'', ink:'#000', tagStyle:'', panelStyle:'', hasBody:false, body:'', body2:'', quote:'', hasItems:false, items:[], hasWorks:false, works:[], showEx:false, exTitle:'', ex:[] };
+const tabBase = 'border-radius:999px;padding:10px 22px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px;';
+const on = tabBase + 'background:#8A5C33;color:#FFF7EE;border:1.5px solid #8A5C33;';
+const off = tabBase + 'background:transparent;color:#D9C7B3;border:1.5px solid rgba(230,194,143,.4);';
+const tab = this.state.tab;
+return {
+showIntro: intro && !skipped,
+heroDelay: intro && !skipped ? '3.5s' : '0s',
+skip: () => this.setState({ skipped: true }),
+areas, navAreas: areas.filter((a) => a.id !== 'sobre').map((a, i) => ({ short: D[i].short, open: a.open, style: 'padding:6px 0;min-height:32px;' + (this.state.sel === a.id ? 'color:#8A5C33;font-weight:600;' : '') })),
+aboutStyle: 'padding:8px 0;font-size:15px;font-weight:' + (this.state.sel === 'sobre' ? '600;color:#8A5C33;' : '500;'),
+detailAnim: (this.state.dir < 0 ? 'pv' : 'nx') + ((this.state.n || 0) % 2 ? 'A' : 'B'),
+prevLabel: D[(Math.max(IDS.indexOf(this.state.sel), 0) + 5) % 6].short,
+nextLabel: D[(Math.max(IDS.indexOf(this.state.sel), 0) + 1) % 6].short,
+goPrev: open(IDS[(Math.max(IDS.indexOf(this.state.sel), 0) + 5) % 6]),
+goNext: open(IDS[(Math.max(IDS.indexOf(this.state.sel), 0) + 1) % 6]),
+dots: IDS.map((id, i) => ({ label: D[i].short, open: open(id), dotStyle: 'display:block;height:8px;border-radius:999px;transition:all .3s;background:' + (this.state.sel === id ? '#8A5C33;width:26px;' : '#D9CCBC;width:8px;') })),
+tabDev: () => this.setState({ tab: 'dev' }), tabDes: () => this.setState({ tab: 'des' }), tabDevStyle: tab === 'dev' ? on : off, tabDesStyle: tab === 'des' ? on : off, showDev: tab === 'dev', showDes: tab === 'des', showCats: !this.state.cat, showCat: !!this.state.cat, catBack: () => this.setState({ cat: null }), catCards: CATS.map((k, i) => ({ title: k.title, count: k.items.length + ' piezas', cover: k.items[0].src, open: () => this.setState({ cat: k.id }), style: 'cursor:pointer;border:0;font:inherit;text-align:left;display:flex;flex-direction:column;gap:14px;padding:14px 14px 20px;border-radius:26px;background:' + k.bg + ';color:' + k.ink + ';' })), catView: (() => { const k = CATS.find((c) => c.id === this.state.cat) || CATS[0]; return { title: k.title, desc: k.desc, items: k.items }; })(), allWorks: [W.tanka, W.hkp, W.mPan, W.nanoM, W.mTar, W.dulce, W.mBom, W.cosm, W.mNum, W.folleto, W.portada, W.guia, W.arq, W.nanoC, W.nanoS, W.foody1, W.foody2],
+showGrid: !sel, showDetail: !!sel, current,
+openAbout: open('sobre'),
+goHome: () => this.setState({ sel: null })
+};
+}
+}
+
+DCLite.mount(Component, document.getElementById('root'), document.getElementById('tpl'), {intro:true});
+</script>
+</body>
+</html>
