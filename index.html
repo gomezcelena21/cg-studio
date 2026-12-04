@@ -106,6 +106,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 @keyframes drift{to{transform:translate(70px,90px) scale(1.15)}}
 @keyframes shine{to{background-position:-200% 0}}
 .shine{background:linear-gradient(90deg,#8A5C33,#B07A3F,#8A5C33);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.clab{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#E6C28F;letter-spacing:.02em}
+.cin{font:inherit;font-size:16px;font-weight:400;color:#F3EBE2;background:rgba(243,235,226,.07);border:1px solid rgba(230,194,143,.35);border-radius:16px;padding:12px 16px;min-height:48px;box-sizing:border-box;width:100%;resize:vertical;transition:border-color .2s,background .2s}
+.cin::placeholder{color:rgba(243,235,226,.45)}
+.cin:focus{outline:none;border-color:#E6C28F;background:rgba(243,235,226,.12)}
+.cbtn{font:inherit;font-size:16px;font-weight:600;background:#E8C9A0;color:#14100D;border:0;border-radius:999px;padding:14px 34px;min-height:48px;cursor:pointer;align-self:flex-start;transition:opacity .2s}
+.cbtn:hover{opacity:.85}.cbtn:disabled{opacity:.6;cursor:default}
+.cok{color:#BFE3B4}.cerr{color:#F2B3A6}.cerr a{text-decoration:underline}
 .lnk{background:none;border:0;font:inherit;cursor:pointer;padding:0;text-align:left;color:inherit}
 .lnk:hover,.pop{opacity:.7}
 .btn{transition:background .2s}.btn:hover{background:#6E4727}
@@ -337,16 +344,31 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 </sc-if>
 
 <!-- CONTACTO -->
-<section id="contacto" class="scr" style="margin-top:56px;background:linear-gradient(145deg,#120E0B,#2B2019);color:#F3EBE2;border-radius:28px;padding:36px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
-<div style="flex:1 1 300px;min-width:0">
+<section id="contacto" class="scr" style="margin-top:56px;background:linear-gradient(145deg,#120E0B,#2B2019);color:#F3EBE2;border-radius:28px;padding:36px 32px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:32px">
+<div style="flex:1 1 280px;min-width:0">
 <h2 style="margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:700;letter-spacing:-.015em">¿Tenés una idea?<br><span style="color:#E8C9A0">Hagámosla realidad.</span></h2>
+<p style="margin:16px 0 0;font-size:16px;line-height:1.55;color:#D8CABB;max-width:380px">Contame qué querés hacer y te respondo por mail lo antes posible.</p>
 <div style="display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-size:14px;color:#D8CABB">
 <a href="https://instagram.com/celenaagomez_" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center">Instagram</a>
 <a href="https://github.com/gomezcelena21" style="min-height:44px;display:flex;align-items:center">GitHub</a>
 <a href="https://www.linkedin.com/in/celena-gomez/" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center">LinkedIn</a>
 </div>
 </div>
-<a href="mailto:celenag.digital@gmail.com" style="background:#E8C9A0;color:#14100D;border-radius:999px;padding:14px 34px;font-weight:600;font-size:15px">Contactar ahora →</a>
+<form id="cform" class="cform" action="#" method="post" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<label class="clab">Nombre
+<input class="cin" type="text" name="name" required maxlength="80" autocomplete="name" placeholder="Tu nombre">
+</label>
+<label class="clab">Email
+<input class="cin" type="email" name="email" required maxlength="120" autocomplete="email" placeholder="tu@email.com">
+</label>
+<label class="clab">Mensaje
+<textarea class="cin" name="message" required maxlength="2000" rows="5" placeholder="Contame tu idea o lo que necesitás"></textarea>
+</label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button type="submit" class="cbtn">{{ cbtn }}</button>
+<p id="cstatus" class="{{ cclass }}" role="status" aria-live="polite" style="margin:0;min-height:24px;font-size:15px;line-height:1.5">{{ cmsg }}</p>
+<p style="margin:0;font-size:14px;color:#D8CABB">También podés escribirme a <a href="mailto:celenag.digital@gmail.com" style="text-decoration:underline">celenag.digital@gmail.com</a></p>
+</form>
 </section>
 
 </main>
@@ -357,7 +379,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 <script>
 
 class Component extends DCLogic {
-state = { skipped: false, veilOff: false, sel: null, tab: 'dev', n: 0, dir: 1, cat: null, it: null };
+state = { cbtn: 'Enviar mensaje →', cmsg: '', cclass: '', skipped: false, veilOff: false, sel: null, tab: 'dev', n: 0, dir: 1, cat: null, it: null };
 renderVals() {
 const intro = this.props.intro ?? true;
 const skipped = this.state.skipped;
@@ -504,6 +526,7 @@ const tab = this.state.tab;
 return {
 showIntro: intro && !skipped,
 veilHide: this.state.veilOff ? 'display:none;' : '',
+cbtn: this.state.cbtn, cmsg: this.state.cmsg, cclass: this.state.cclass,
 heroDelay: intro && !skipped ? '3.5s' : '0s',
 skip: () => this.setState({ skipped: true }),
 areas, navAreas: areas.filter((a) => a.id !== 'sobre').map((a, i) => ({ short: D[i].short, open: a.open, style: 'padding:6px 0;min-height:32px;' + (this.state.sel === a.id ? 'color:#8A5C33;font-weight:600;' : '') })),
@@ -522,6 +545,30 @@ goHome: () => this.setState({ sel: null, skipped: true }, () => { const el = doc
 }
 }
 
+// Formulario de contacto: envía el mensaje al mail de Celena (FormSubmit) sin abrir el programa de correo.
+var sending = false;
+document.addEventListener('submit', function (e) {
+  var f = e.target;
+  if (!f || f.id !== 'cform') return;
+  e.preventDefault();
+  if (sending || f.elements['_honey'].value) return; // ya enviando / trampa para bots
+  sending = true;
+  app.setState({ cbtn: 'Enviando…', cmsg: '', cclass: '' });
+  fetch('https://formsubmit.co/ajax/celenag.digital@gmail.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      name: f.elements['name'].value, email: f.elements['email'].value, message: f.elements['message'].value,
+      _subject: 'Nuevo mensaje desde CG Studio', _template: 'table', _captcha: 'false'
+    })
+  }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+    .then(function (x) {
+      if (x.ok && String(x.j.success) === 'true') { f.reset(); app.setState({ cmsg: '¡Mensaje enviado! Gracias, te respondo pronto.', cclass: 'cok' }); }
+      else { throw new Error('send'); }
+    })
+    .catch(function () { app.setState({ cmsg: 'No se pudo enviar. Probá de nuevo o escribime directo al mail de abajo.', cclass: 'cerr' }); })
+    .then(function () { sending = false; app.setState({ cbtn: 'Enviar mensaje →' }); });
+});
 const app = DCLite.mount(Component, document.getElementById('root'), document.getElementById('tpl'), {intro:true});
 // Seguro: si el navegador tiene las animaciones frenadas o desactivadas, la capa de la intro
 // no se iría sola y la página quedaría en negro. A los 5 s la quitamos igual (por estado, no a mano).
