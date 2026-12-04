@@ -544,7 +544,7 @@ goHome: () => this.setState({ sel: null, skipped: true }, () => { const el = doc
 }
 }
 
-// Formulario de contacto: envía el mensaje al mail de Celena (FormSubmit) sin abrir el programa de correo.
+// Formulario de contacto: envía el mensaje al mail de Celena (Web3Forms) sin abrir el programa de correo.
 var sending = false;
 document.addEventListener('submit', function (e) {
   var f = e.target;
@@ -553,12 +553,13 @@ document.addEventListener('submit', function (e) {
   if (sending || f.elements['_honey'].value) return; // ya enviando / trampa para bots
   sending = true;
   app.setState({ cbtn: 'Enviando…', cmsg: '', cclass: '' });
-  fetch('https://formsubmit.co/ajax/' + ['celenag.digital', 'gmail.com'].join('@'), {
+  fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
+      access_key: '1bb0f93f-95ae-4b5f-85ae-198a29f46326',
       name: f.elements['name'].value, email: f.elements['email'].value, message: f.elements['message'].value,
-      _subject: 'Nuevo mensaje desde CG Studio', _template: 'table', _captcha: 'false'
+      subject: 'Nuevo mensaje desde CG Studio', from_name: 'CG Studio'
     })
   }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
     .then(function (x) {
