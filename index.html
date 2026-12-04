@@ -517,6 +517,19 @@ goHome: () => this.setState({ sel: null })
 }
 
 DCLite.mount(Component, document.getElementById('root'), document.getElementById('tpl'), {intro:true});
+// Seguro: si el navegador tiene las animaciones frenadas o desactivadas, la capa de la intro
+// no se iría sola y la página quedaría en negro. A los 5 s la quitamos igual.
+setTimeout(function(){
+  var v = document.querySelector('.veil');
+  if (v) { v.style.display = 'none'; }
+}, 5000);
+// Lo mismo para el texto del inicio: si a los 9 s sigue invisible, lo mostramos.
+setTimeout(function(){
+  var h = document.querySelector('h1');
+  if (h && getComputedStyle(h).opacity === '0') {
+    document.querySelectorAll('.hi').forEach(function(e){ e.style.animation = 'none'; e.style.opacity = '1'; });
+  }
+}, 9000);
 </script>
 </body>
 </html>
