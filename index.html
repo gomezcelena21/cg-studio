@@ -44,6 +44,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 .pimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:16px;margin:0 0 16px;background:#1b1410}
 .tag{font-size:16px!important}
 @media (max-width:640px){#inicio{padding:20px 16px 32px!important}.iris{padding:28px 22px 32px!important}.c{padding:22px}.grid3{grid-template-columns:1fr}.c .ic{width:52px;height:52px;top:20px;bottom:auto;right:20px}.cfw{font-size:clamp(46px,17vw,90px)!important}}
+@supports (height:100svh){.hero{height:100svh!important}}
+@media (max-width:640px){.herow{height:auto!important}.pgwrap{padding:20px 10px!important}.iris .spin{width:64px!important;height:64px!important;top:18px!important;bottom:auto!important;right:18px!important;opacity:.2!important}}
 .iris{animation:iris 1s cubic-bezier(.7,0,.2,1) backwards}
 .wp{animation:wipe .8s cubic-bezier(.2,.8,.2,1) .35s backwards}
 .wp2{animation:wipe .8s cubic-bezier(.2,.8,.2,1) .55s backwards}
@@ -126,7 +128,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 </sc-if>
 
 <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
-<div style="--d:{{heroDelay}};height:min(190vh,1500px);position:relative;z-index:2;background:linear-gradient(180deg,#0D0A08 0%,#0D0A08 55%,rgba(13,10,8,0) 100%)">
+<div class="herow" style="--d:{{heroDelay}};height:min(190vh,1500px);position:relative;z-index:2;background:linear-gradient(180deg,#0D0A08 0%,#0D0A08 55%,rgba(13,10,8,0) 100%)">
 <div class="hero" style="position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:24px;box-sizing:border-box;font-family:'Poppins',system-ui,sans-serif">
 <div class="hbg" aria-hidden="true"><i class="hb hb1"></i><i class="hb hb2"></i><i class="hb hb3"></i><i class="hdots"></i><i class="hscrim"></i></div>
 <h1 class="hi hi1 gold" style="position:relative;margin:0;font-weight:700;font-size:clamp(60px,12vw,168px);line-height:1.05;letter-spacing:-.04em;padding:0 .1em .1em">CG Studio</h1>
@@ -138,7 +140,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 </div>
 </sc-if>
 
-<div style="position:relative;overflow:clip;width:100%;box-sizing:border-box;padding:32px 24px;font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.55;color:#F3EBE2">
+<div class="pgwrap" style="position:relative;overflow:clip;width:100%;box-sizing:border-box;padding:32px 24px;font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.55;color:#F3EBE2">
 <div class="pgbg" aria-hidden="true"><i class="hb hb1"></i><i class="hb hb2"></i><i class="hb hb3"></i></div>
 <div style="position:relative;z-index:1;max-width:1280px;margin:0 auto;background:transparent;border-radius:44px;overflow:clip;display:flex;flex-wrap:wrap">
 
