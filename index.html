@@ -120,7 +120,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 <div class="logo-build" style="width:min(62vmin,520px);aspect-ratio:1/1">
 <img src="assets/b7e3e4a7988bbbda51d1262559cf2514.png" alt="CG Design" style="width:100%;height:100%;object-fit:cover;display:block">
 </div>
-<div style="font-family:'Poppins',sans-serif;font-size:14px;letter-spacing:.5em;color:#D9A877;animation:rise 1s ease 2.4s both">CG STUDIO</div>
+<div style="font-family:'Poppins',sans-serif;font-size:14px;letter-spacing:.5em;color:#D9A877;animation:rise .8s ease .1s both">CG STUDIO</div>
 <button onClick="{{ skip }}" style="position:absolute;right:24px;bottom:24px;min-height:44px;padding:0 18px;background:transparent;border:1px solid rgba(217,168,119,.5);border-radius:999px;color:#D9A877;font-family:'Poppins',sans-serif;font-size:14px;cursor:pointer">Saltar</button>
 </div>
 </sc-if>
@@ -158,7 +158,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 <div class="cfw" aria-hidden="true">IA</div>
 <div class="cfw" aria-hidden="true">DISEÑO</div>
 <div class="cfw" aria-hidden="true">DATOS</div>
-<div style="position:absolute;left:0;right:0;bottom:18px;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:16px;color:#E6C28F"><span class="pill">6 áreas de trabajo</span><span class="pill">5 proyectos online</span><span class="pill">Desde Argentina</span></div>
+<div style="position:absolute;left:0;right:0;bottom:18px;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:16px;color:#E6C28F"><span class="pill">5 áreas de trabajo</span><span class="pill">5 proyectos online</span><span class="pill">Desde Argentina</span></div>
 </div>
 </sc-if>
 
@@ -166,14 +166,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 
 <!-- GRILLA DE ÁREAS -->
 <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
-<p style="margin:44px 0 16px;font-size:16px;color:#E0D0BC">6 áreas de trabajo y quién está detrás · tocá una para ver qué incluye</p>
+<p style="margin:44px 0 16px;font-size:16px;color:#E0D0BC">5 áreas de trabajo y quién está detrás · tocá una para ver más</p>
 <div class="grid3" style="padding-bottom:12px">
 <sc-for list="{{ areas }}" as="a" hint-placeholder-count="6">
 <button class="c scr" onClick="{{ a.open }}" style="{{ a.cardStyle }}">
 <span class="tag" style="{{ a.tagStyle }}">{{ a.tag }}</span>
 <span style="display:block;margin-top:28px;font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.015em;max-width:260px">{{ a.title }}</span>
 <svg class="ic" aria-hidden="true" width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="{{ a.ink }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.icon }}"/></svg>
-<span style="margin-top:auto;padding-top:22px;font-size:16px;font-weight:600">Ver qué incluye →</span>
+<span style="margin-top:auto;padding-top:22px;font-size:16px;font-weight:600">{{ a.cta }}</span>
 </button>
 </sc-for>
 </div>
@@ -477,6 +477,7 @@ items:[], body:'Creo que la tecnología tiene sentido cuando mejora la vida de l
 const base = intro && !skipped ? 3.6 : 0.1;
 const areas = D.map((d, i) => ({
 id: d.id, tag: d.tag, title: d.title, icon: d.icon, ink: d.ink,
+cta: d.id === 'sobre' ? 'Conocer más →' : 'Ver qué incluye →',
 cardStyle: 'background:' + d.bg + ';color:' + d.ink + ';',
 tagStyle: 'color:' + d.ink + ';',
 open: open(d.id)
