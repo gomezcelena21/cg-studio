@@ -367,7 +367,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button type="submit" class="cbtn">{{ cbtn }}</button>
 <p id="cstatus" class="{{ cclass }}" role="status" aria-live="polite" style="margin:0;min-height:24px;font-size:15px;line-height:1.5">{{ cmsg }}</p>
-<p style="margin:0;font-size:14px;color:#D8CABB">También podés escribirme a <a href="mailto:celenag.digital@gmail.com" style="text-decoration:underline">celenag.digital@gmail.com</a></p>
 </form>
 </section>
 
@@ -554,7 +553,7 @@ document.addEventListener('submit', function (e) {
   if (sending || f.elements['_honey'].value) return; // ya enviando / trampa para bots
   sending = true;
   app.setState({ cbtn: 'Enviando…', cmsg: '', cclass: '' });
-  fetch('https://formsubmit.co/ajax/celenag.digital@gmail.com', {
+  fetch('https://formsubmit.co/ajax/' + ['celenag.digital', 'gmail.com'].join('@'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
@@ -566,7 +565,7 @@ document.addEventListener('submit', function (e) {
       if (x.ok && String(x.j.success) === 'true') { f.reset(); app.setState({ cmsg: '¡Mensaje enviado! Gracias, te respondo pronto.', cclass: 'cok' }); }
       else { throw new Error('send'); }
     })
-    .catch(function () { app.setState({ cmsg: 'No se pudo enviar. Probá de nuevo o escribime directo al mail de abajo.', cclass: 'cerr' }); })
+    .catch(function () { app.setState({ cmsg: 'No se pudo enviar. Probá de nuevo en un rato o escribime por Instagram.', cclass: 'cerr' }); })
     .then(function () { sending = false; app.setState({ cbtn: 'Enviar mensaje →' }); });
 });
 const app = DCLite.mount(Component, document.getElementById('root'), document.getElementById('tpl'), {intro:true});
