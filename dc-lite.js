@@ -57,5 +57,6 @@ window.DCLite={mount(C,root,tpl,props){
   };
   root.addEventListener('click',e=>{for(let t=e.target;t&&t!==root.parentNode;t=t.parentNode){if(t.__click){t.__click(e);break}}});
   inst._render();
+  return inst;
 }};
 })();

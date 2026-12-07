@@ -44,6 +44,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 .pimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:16px;margin:0 0 16px;background:#1b1410}
 .tag{font-size:16px!important}
 @media (max-width:640px){#inicio{padding:20px 16px 32px!important}.iris{padding:28px 22px 32px!important}.c{padding:22px}.grid3{grid-template-columns:1fr}.c .ic{width:52px;height:52px;top:20px;bottom:auto;right:20px}.cfw{font-size:clamp(46px,17vw,90px)!important}}
+@supports (height:100svh){.hero{height:100svh!important}}
+@media (min-width:641px){.cfbox{height:520px!important}.cfs{width:min(44%,500px)!important;margin-left:calc(min(44%,500px) / -2)!important;top:6px!important;margin-top:0!important}.cfw{align-items:flex-end!important;padding-bottom:72px;font-size:clamp(60px,8vw,112px)!important}}
+@media (max-width:640px){.herow{height:auto!important}.pgwrap{padding:20px 10px!important}.iris .spin{width:64px!important;height:64px!important;top:18px!important;bottom:auto!important;right:18px!important;opacity:.2!important}}
 .iris{animation:iris 1s cubic-bezier(.7,0,.2,1) backwards}
 .wp{animation:wipe .8s cubic-bezier(.2,.8,.2,1) .35s backwards}
 .wp2{animation:wipe .8s cubic-bezier(.2,.8,.2,1) .55s backwards}
@@ -103,6 +106,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 @keyframes drift{to{transform:translate(70px,90px) scale(1.15)}}
 @keyframes shine{to{background-position:-200% 0}}
 .shine{background:linear-gradient(90deg,#8A5C33,#B07A3F,#8A5C33);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.clab{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#E6C28F;letter-spacing:.02em}
+.cin{font:inherit;font-size:16px;font-weight:400;color:#F3EBE2;background:rgba(243,235,226,.07);border:1px solid rgba(230,194,143,.35);border-radius:16px;padding:12px 16px;min-height:48px;box-sizing:border-box;width:100%;resize:vertical;transition:border-color .2s,background .2s}
+.cin::placeholder{color:rgba(243,235,226,.45)}
+.cin:focus{outline:none;border-color:#E6C28F;background:rgba(243,235,226,.12)}
+.cbtn{font:inherit;font-size:16px;font-weight:600;background:#E8C9A0;color:#14100D;border:0;border-radius:999px;padding:14px 34px;min-height:48px;cursor:pointer;align-self:flex-start;transition:opacity .2s}
+.cbtn:hover{opacity:.85}.cbtn:disabled{opacity:.6;cursor:default}
+.cok{color:#BFE3B4}.cerr{color:#F2B3A6}.cerr a{text-decoration:underline}
 .lnk{background:none;border:0;font:inherit;cursor:pointer;padding:0;text-align:left;color:inherit}
 .lnk:hover,.pop{opacity:.7}
 .btn{transition:background .2s}.btn:hover{background:#6E4727}
@@ -116,17 +126,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 <template id="tpl">
 
 <sc-if value="{{ showIntro }}" hint-placeholder-val="{{ true }}">
-<div class="veil" style="position:fixed;inset:0;z-index:50;background:#050403;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+<div class="veil" style="position:fixed;inset:0;z-index:50;background:#050403;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;{{ veilHide }}">
 <div class="logo-build" style="width:min(62vmin,520px);aspect-ratio:1/1">
 <img src="assets/b7e3e4a7988bbbda51d1262559cf2514.png" alt="CG Design" style="width:100%;height:100%;object-fit:cover;display:block">
 </div>
-<div style="font-family:'Poppins',sans-serif;font-size:14px;letter-spacing:.5em;color:#D9A877;animation:rise 1s ease 2.4s both">CG STUDIO</div>
+<div style="font-family:'Poppins',sans-serif;font-size:14px;letter-spacing:.5em;color:#D9A877;animation:rise .8s ease .1s both">CG STUDIO</div>
 <button onClick="{{ skip }}" style="position:absolute;right:24px;bottom:24px;min-height:44px;padding:0 18px;background:transparent;border:1px solid rgba(217,168,119,.5);border-radius:999px;color:#D9A877;font-family:'Poppins',sans-serif;font-size:14px;cursor:pointer">Saltar</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
-<div style="--d:{{heroDelay}};height:min(190vh,1500px);position:relative;z-index:2;background:linear-gradient(180deg,#0D0A08 0%,#0D0A08 55%,rgba(13,10,8,0) 100%)">
+<div class="herow" style="--d:{{heroDelay}};height:min(190vh,1500px);position:relative;z-index:2;background:linear-gradient(180deg,#0D0A08 0%,#0D0A08 55%,rgba(13,10,8,0) 100%)">
 <div class="hero" style="position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:24px;box-sizing:border-box;font-family:'Poppins',system-ui,sans-serif">
 <div class="hbg" aria-hidden="true"><i class="hb hb1"></i><i class="hb hb2"></i><i class="hb hb3"></i><i class="hdots"></i><i class="hscrim"></i></div>
 <h1 class="hi hi1 gold" style="position:relative;margin:0;font-weight:700;font-size:clamp(60px,12vw,168px);line-height:1.05;letter-spacing:-.04em;padding:0 .1em .1em">CG Studio</h1>
@@ -138,7 +148,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 </div>
 </sc-if>
 
-<div style="position:relative;overflow:clip;width:100%;box-sizing:border-box;padding:32px 24px;font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.55;color:#F3EBE2">
+<div class="pgwrap" style="position:relative;overflow:clip;width:100%;box-sizing:border-box;padding:32px 24px;font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.55;color:#F3EBE2">
 <div class="pgbg" aria-hidden="true"><i class="hb hb1"></i><i class="hb hb2"></i><i class="hb hb3"></i></div>
 <div style="position:relative;z-index:1;max-width:1280px;margin:0 auto;background:transparent;border-radius:44px;overflow:clip;display:flex;flex-wrap:wrap">
 
@@ -149,7 +159,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 
 
 <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
-<div style="margin:32px 0 8px;background:transparent;overflow:hidden;position:relative;height:440px;perspective:1400px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)" aria-label="Proyectos destacados">
+<div class="cfbox" style="margin:32px 0 8px;background:transparent;overflow:hidden;position:relative;height:440px;perspective:1400px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)" aria-label="Proyectos destacados">
 <img class="cfs" src="assets/4a75223010d2905e3e0a396af2fe3ed4.png" alt="Edu Context">
 <img class="cfs" src="assets/fa075ff6a35983fb190023891f2c5450.png" alt="GastronomIA">
 <img class="cfs" src="assets/4de5e462569da721c6cab0ffd04a7b8a.png" alt="Buenos Aires">
@@ -158,7 +168,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 <div class="cfw" aria-hidden="true">IA</div>
 <div class="cfw" aria-hidden="true">DISEÑO</div>
 <div class="cfw" aria-hidden="true">DATOS</div>
-<div style="position:absolute;left:0;right:0;bottom:18px;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:16px;color:#E6C28F"><span class="pill">6 áreas de trabajo</span><span class="pill">5 proyectos online</span><span class="pill">Desde Argentina</span></div>
+<div style="position:absolute;left:0;right:0;bottom:18px;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:16px;color:#E6C28F"><span class="pill">5 áreas de trabajo</span><span class="pill">5 proyectos online</span><span class="pill">Desde Argentina</span></div>
 </div>
 </sc-if>
 
@@ -166,14 +176,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 
 <!-- GRILLA DE ÁREAS -->
 <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
-<p style="margin:44px 0 16px;font-size:16px;color:#E0D0BC">6 áreas de trabajo y quién está detrás · tocá una para ver qué incluye</p>
+<p style="margin:44px 0 16px;font-size:16px;color:#E0D0BC">5 áreas de trabajo y quién está detrás · tocá una para ver más</p>
 <div class="grid3" style="padding-bottom:12px">
 <sc-for list="{{ areas }}" as="a" hint-placeholder-count="6">
 <button class="c scr" onClick="{{ a.open }}" style="{{ a.cardStyle }}">
 <span class="tag" style="{{ a.tagStyle }}">{{ a.tag }}</span>
 <span style="display:block;margin-top:28px;font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.015em;max-width:260px">{{ a.title }}</span>
 <svg class="ic" aria-hidden="true" width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="{{ a.ink }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.icon }}"/></svg>
-<span style="margin-top:auto;padding-top:22px;font-size:16px;font-weight:600">Ver qué incluye →</span>
+<span style="margin-top:auto;padding-top:22px;font-size:16px;font-weight:600">{{ a.cta }}</span>
 </button>
 </sc-for>
 </div>
@@ -248,7 +258,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 </div>
 </sc-if>
 
-<!-- PROYECTOS -->
+<!-- PROYECTOS (solo en el inicio) -->
+<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
 <h2 id="proyectos" style="margin:56px 0 4px;font-size:28px;font-weight:700;letter-spacing:-.015em">Ideas que se convirtieron en proyectos.</h2>
 <p style="margin:0 0 16px;font-size:16px;color:#E0D0BC">Una selección de trabajos donde la creatividad y la tecnología se encuentran.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px">
@@ -330,10 +341,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 </sc-if>
 </sc-if>
 
+</sc-if>
+
 <!-- CONTACTO -->
-<section id="contacto" class="scr" style="margin-top:56px;background:linear-gradient(145deg,#120E0B,#2B2019);color:#F3EBE2;border-radius:28px;padding:36px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
-<div style="flex:1 1 300px;min-width:0">
+<section id="contacto" class="scr" style="margin-top:56px;background:linear-gradient(145deg,#120E0B,#2B2019);color:#F3EBE2;border-radius:28px;padding:36px 32px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:32px">
+<div style="flex:1 1 280px;min-width:0">
 <h2 style="margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:700;letter-spacing:-.015em">¿Tenés una idea?<br><span style="color:#E8C9A0">Hagámosla realidad.</span></h2>
+<p style="margin:16px 0 0;font-size:16px;line-height:1.55;color:#D8CABB;max-width:380px">Contame qué querés hacer y te respondo por mail lo antes posible.</p>
 <div style="display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-size:14px;color:#D8CABB">
 <a href="https://instagram.com/celenaagomez_" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center">Instagram</a>
 <a href="https://github.com/gomezcelena21" style="min-height:44px;display:flex;align-items:center">GitHub</a>
@@ -341,7 +355,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 <a href="https://gomezcelena21.github.io" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center">Portfolio técnico</a>
 </div>
 </div>
-<a href="mailto:celenag.digital@gmail.com" style="background:#E8C9A0;color:#14100D;border-radius:999px;padding:14px 34px;font-weight:600;font-size:15px">Contactar ahora →</a>
+<form id="cform" class="cform" action="#" method="post" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<label class="clab">Nombre
+<input class="cin" type="text" name="name" required maxlength="80" autocomplete="name" placeholder="Tu nombre">
+</label>
+<label class="clab">Email
+<input class="cin" type="email" name="email" required maxlength="120" autocomplete="email" placeholder="tu@email.com">
+</label>
+<label class="clab">Mensaje
+<textarea class="cin" name="message" required maxlength="2000" rows="5" placeholder="Contame tu idea o lo que necesitás"></textarea>
+</label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button type="submit" class="cbtn">{{ cbtn }}</button>
+<p id="cstatus" class="{{ cclass }}" role="status" aria-live="polite" style="margin:0;min-height:24px;font-size:15px;line-height:1.5">{{ cmsg }}</p>
+</form>
 </section>
 
 </main>
@@ -352,17 +379,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #8A5C33;outline-offset:3p
 <script>
 
 class Component extends DCLogic {
-state = { skipped: false, sel: null, tab: 'dev', n: 0, dir: 1, cat: null, it: null };
+state = { cbtn: 'Enviar mensaje →', cmsg: '', cclass: '', skipped: false, veilOff: false, sel: null, tab: 'dev', n: 0, dir: 1, cat: null, it: null };
 renderVals() {
 const intro = this.props.intro ?? true;
 const skipped = this.state.skipped;
 const IDS = ['s1','s2','s3','s4','s5','sobre'];
 const open = (id) => () => this.setState((st) => {
 const from = IDS.indexOf(st.sel), to = IDS.indexOf(id);
-return { sel: id, it: null, n: (st.n || 0) + 1, dir: from < 0 || to >= from ? 1 : -1 };
+return { sel: id, skipped: true, it: null, n: (st.n || 0) + 1, dir: from < 0 || to >= from ? 1 : -1 };
 }, () => {
-const el = document.getElementById('servicios');
-if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+window.scrollTo(0, 0);
 });
 const W = {
 folleto: { src:'assets/b4da3727c945e366428e80391bd97847.png', title:'Folleto turístico A4 · Buenos Aires' },
@@ -478,6 +504,7 @@ items:[], body:'Creo que la tecnología tiene sentido cuando mejora la vida de l
 const base = intro && !skipped ? 3.6 : 0.1;
 const areas = D.map((d, i) => ({
 id: d.id, tag: d.tag, title: d.title, icon: d.icon, ink: d.ink,
+cta: d.id === 'sobre' ? 'Conocer más →' : 'Ver qué incluye →',
 cardStyle: 'background:' + d.bg + ';color:' + d.ink + ';',
 tagStyle: 'color:' + d.ink + ';',
 open: open(d.id)
@@ -498,6 +525,8 @@ const off = tabBase + 'background:transparent;color:#D9C7B3;border:1.5px solid r
 const tab = this.state.tab;
 return {
 showIntro: intro && !skipped,
+veilHide: this.state.veilOff ? 'display:none;' : '',
+cbtn: this.state.cbtn, cmsg: this.state.cmsg, cclass: this.state.cclass,
 heroDelay: intro && !skipped ? '3.5s' : '0s',
 skip: () => this.setState({ skipped: true }),
 areas, navAreas: areas.filter((a) => a.id !== 'sobre').map((a, i) => ({ short: D[i].short, open: a.open, style: 'padding:6px 0;min-height:32px;' + (this.state.sel === a.id ? 'color:#8A5C33;font-weight:600;' : '') })),
@@ -511,12 +540,47 @@ dots: IDS.map((id, i) => ({ label: D[i].short, open: open(id), dotStyle: 'displa
 tabDev: () => this.setState({ tab: 'dev' }), tabDes: () => this.setState({ tab: 'des' }), tabDevStyle: tab === 'dev' ? on : off, tabDesStyle: tab === 'des' ? on : off, showDev: tab === 'dev', showDes: tab === 'des', showCats: !this.state.cat, showCat: !!this.state.cat, catBack: () => this.setState({ cat: null }), catCards: CATS.map((k, i) => ({ title: k.title, count: k.items.length + ' piezas', cover: k.items[0].src, open: () => this.setState({ cat: k.id }), style: 'cursor:pointer;border:0;font:inherit;text-align:left;display:flex;flex-direction:column;gap:14px;padding:14px 14px 20px;border-radius:26px;background:' + k.bg + ';color:' + k.ink + ';' })), catView: (() => { const k = CATS.find((c) => c.id === this.state.cat) || CATS[0]; return { title: k.title, desc: k.desc, items: k.items }; })(), allWorks: [W.tanka, W.hkp, W.mPan, W.nanoM, W.mTar, W.dulce, W.mBom, W.cosm, W.mNum, W.folleto, W.portada, W.guia, W.arq, W.nanoC, W.nanoS, W.foody1, W.foody2],
 showGrid: !sel, showDetail: !!sel, current,
 openAbout: open('sobre'),
-goHome: () => this.setState({ sel: null })
+goHome: () => this.setState({ sel: null, skipped: true }, () => { const el = document.getElementById('servicios'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); })
 };
 }
 }
 
-DCLite.mount(Component, document.getElementById('root'), document.getElementById('tpl'), {intro:true});
+// Formulario de contacto: envía el mensaje al mail de Celena (Web3Forms) sin abrir el programa de correo.
+var sending = false;
+document.addEventListener('submit', function (e) {
+  var f = e.target;
+  if (!f || f.id !== 'cform') return;
+  e.preventDefault();
+  if (sending || f.elements['_honey'].value) return; // ya enviando / trampa para bots
+  sending = true;
+  app.setState({ cbtn: 'Enviando…', cmsg: '', cclass: '' });
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      access_key: '1bb0f93f-95ae-4b5f-85ae-198a29f46326',
+      name: f.elements['name'].value, email: f.elements['email'].value, message: f.elements['message'].value,
+      subject: 'Nuevo mensaje desde CG Studio', from_name: 'CG Studio'
+    })
+  }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+    .then(function (x) {
+      if (x.ok && String(x.j.success) === 'true') { f.reset(); app.setState({ cmsg: '¡Mensaje enviado! Gracias, te respondo pronto.', cclass: 'cok' }); }
+      else { throw new Error('send'); }
+    })
+    .catch(function () { app.setState({ cmsg: 'No se pudo enviar. Probá de nuevo en un rato o escribime por Instagram.', cclass: 'cerr' }); })
+    .then(function () { sending = false; app.setState({ cbtn: 'Enviar mensaje →' }); });
+});
+const app = DCLite.mount(Component, document.getElementById('root'), document.getElementById('tpl'), {intro:true});
+// Seguro: si el navegador tiene las animaciones frenadas o desactivadas, la capa de la intro
+// no se iría sola y la página quedaría en negro. A los 5 s la quitamos igual (por estado, no a mano).
+setTimeout(function(){ app.setState({ veilOff: true }); }, 5000);
+// Lo mismo para el texto del inicio: si a los 9 s sigue invisible, lo mostramos.
+setTimeout(function(){
+  var h = document.querySelector('h1');
+  if (h && getComputedStyle(h).opacity === '0') {
+    document.querySelectorAll('.hi').forEach(function(e){ e.style.animation = 'none'; e.style.opacity = '1'; });
+  }
+}, 9000);
 </script>
 </body>
 </html>
